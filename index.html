@@ -1,0 +1,139 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>✊✋✌️ حجر ورقة مقص</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(#111, #333);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        justify-content: space-between;
+        text-align: center;
+    }
+
+    h1 {
+        margin: 10px;
+    }
+
+    .side {
+        padding: 20px;
+    }
+
+    .red {
+        background: rgba(255,0,0,0.2);
+    }
+
+    .blue {
+        background: rgba(0,0,255,0.2);
+    }
+
+    button {
+        font-size: 22px;
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .red button {
+        background: red;
+        color: white;
+    }
+
+    .blue button {
+        background: blue;
+        color: white;
+    }
+
+    #result {
+        font-size: 24px;
+        margin: 10px;
+    }
+
+    #choices {
+        font-size: 20px;
+        margin: 5px;
+    }
+
+    #reset {
+        background: orange;
+        color: black;
+        font-size: 20px;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎮 لعبة حجر ✊ ورقة ✋ مقص ✌️</h1>
+
+<div class="side red">
+    <h2>🔴 الفريق الأحمر</h2>
+    <button onclick="choose('red','حجر ✊')">✊ حجر</button>
+    <button onclick="choose('red','ورقة ✋')">✋ ورقة</button>
+    <button onclick="choose('red','مقص ✌️')">✌️ مقص</button>
+</div>
+
+<div>
+    <div id="choices">❓ اختيارات اللاعبين</div>
+    <div id="result">⏳ بانتظار الاختيار...</div>
+    <button id="reset" onclick="resetGame()">🔄 إعادة</button>
+</div>
+
+<div class="side blue">
+    <h2>🔵 الفريق الأزرق</h2>
+    <button onclick="choose('blue','حجر ✊')">✊ حجر</button>
+    <button onclick="choose('blue','ورقة ✋')">✋ ورقة</button>
+    <button onclick="choose('blue','مقص ✌️')">✌️ مقص</button>
+</div>
+
+<script>
+    let redChoice = null;
+    let blueChoice = null;
+
+    function choose(team, choice) {
+        if (team === 'red') redChoice = choice;
+        if (team === 'blue') blueChoice = choice;
+
+        if (redChoice && blueChoice) {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        document.getElementById("choices").innerHTML =
+            `🔴 الأحمر: ${redChoice} | 🔵 الأزرق: ${blueChoice}`;
+
+        let winner = "🤝 تعادل";
+
+        if (
+            (redChoice.includes("حجر") && blueChoice.includes("مقص")) ||
+            (redChoice.includes("ورقة") && blueChoice.includes("حجر")) ||
+            (redChoice.includes("مقص") && blueChoice.includes("ورقة"))
+        ) {
+            winner = "🏆 الفائز: 🔴 الفريق الأحمر";
+        } 
+        else if (redChoice !== blueChoice) {
+            winner = "🏆 الفائز: 🔵 الفريق الأزرق";
+        }
+
+        document.getElementById("result").innerHTML = winner;
+    }
+
+    function resetGame() {
+        redChoice = null;
+        blueChoice = null;
+        document.getElementById("choices").innerHTML = "❓ اختيارات اللاعبين";
+        document.getElementById("result").innerHTML = "⏳ بانتظار الاختيار...";
+    }
+</script>
+
+</body>
+</html><style>
+</style>
